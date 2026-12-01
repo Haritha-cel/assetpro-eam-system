@@ -127,6 +127,37 @@ const update = async (req, res) => {
   }
 };
 
+/**
+ * @swagger
+ * /assets/maintenance-due:
+ *   get:
+ *     summary: Get assets due for maintenance
+ *     description: Retrieve assets that are due for maintenance. Only admins and managers can access this endpoint.
+ *     tags: [Assets]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Assets due for maintenance retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *       401:
+ *         description: Unauthorized - missing or invalid token
+ *       403:
+ *         description: Forbidden - admin or manager access required
+ *       500:
+ *         description: Internal server error
+ */
 const getDueForMaintenance = async (req, res) => {
   try {
     const assets = await assetService.getDueForMaintenance();

@@ -162,6 +162,39 @@ const complete = async (req, res) => {
   }
 };
 
+/**
+ * @swagger
+ * /work-orders/counts:
+ *   get:
+ *     summary: Get work order status counts
+ *     description: Retrieve the total number of work orders grouped by their status.
+ *     tags: [Work Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Work order status counts retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 data:
+ *                   type: object
+ *                   additionalProperties:
+ *                     type: integer
+ *                   example:
+ *                     pending: 5
+ *                     in_progress: 3
+ *                     completed: 10
+ *       401:
+ *         description: Unauthorized - missing or invalid token
+ *       500:
+ *         description: Internal server error
+ */
 const getStatusCounts = async (req, res) => {
   try {
     const counts = await woService.getStatusCounts();
